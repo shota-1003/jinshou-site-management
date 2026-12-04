@@ -4,3 +4,16 @@
 .estimate-paper{box-sizing:border-box;margin-bottom:28px!important;padding-bottom:48px;overflow:hidden}.estimate-paper-footer{position:absolute;bottom:14px;right:20px;font:14px sans-serif;color:#67758a}.estimate-paper:last-child{margin-bottom:0!important}
 
 #recipientFields{display:flex;flex-wrap:wrap;gap:12px;flex:1}#recipientFields[hidden],#templateInput[hidden]{display:none!important}#recipientFields label{flex:1;min-width:180px}#recipientFields input{display:block;width:100%;box-sizing:border-box}#recipientHonorific{width:100%;margin:0}
+
+#estimatePrintRoot{display:none}
+@media print{
+ @page estimate{size:A4 landscape;margin:5mm}
+ html:has(body.estimate-printing),body.estimate-printing{margin:0!important;padding:0!important;width:auto!important;height:auto!important;overflow:visible!important;background:white!important}
+ body.estimate-printing>:not(#estimatePrintRoot){display:none!important}
+ body.estimate-printing dialog::backdrop{display:none!important}
+ body.estimate-printing>#estimatePrintRoot{display:block!important;position:static!important;width:287mm;margin:0;padding:0;color:#000;visibility:visible!important}
+ #estimatePrintRoot .estimate-print-page{page:estimate;display:block;width:287mm;height:200mm;overflow:hidden;break-inside:avoid;break-after:page;page-break-after:always;margin:0;padding:0}
+ #estimatePrintRoot .estimate-print-page:last-child{break-after:auto;page-break-after:auto}
+ #estimatePrintRoot .estimate-paper{margin:0!important;box-shadow:none!important;border:0!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #estimatePrintRoot td{outline:none!important}
+}
